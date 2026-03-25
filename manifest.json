@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Listenify — Papers as Podcasts",
+  "description": "One-click podcast from any arXiv paper or research PDF.",
+  "version": "1.0.0",
+  "icons": {
+    "16":  "icons/icon-16.png",
+    "48":  "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://arxiv.org/abs/*",
+        "https://arxiv.org/pdf/*",
+        "*://*/*.pdf"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Listenify"
+  },
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://listenify-api.onrender.com/*"
+  ]
+}

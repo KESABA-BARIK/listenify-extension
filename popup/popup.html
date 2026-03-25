@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 280px;
+      background: #1a1815;
+      color: #f0ede8;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .logo {
+      width: 22px; height: 22px;
+      background: rgba(37,99,235,0.2);
+      border: 1px solid rgba(37,99,235,0.35);
+      border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo svg { color: #60a5fa; }
+
+    .header-text h1 {
+      font-size: 14px; font-weight: 600;
+      color: #f0ede8; letter-spacing: -0.01em;
+    }
+
+    .header-text p {
+      font-size: 11px;
+      color: rgba(240,237,232,0.4);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    /* Settings */
+    .settings { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+
+    .field label {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(240,237,232,0.4);
+      margin-bottom: 5px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    .segment {
+      display: flex;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .seg-btn {
+      flex: 1;
+      padding: 6px 4px;
+      background: transparent;
+      border: none;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      color: rgba(240,237,232,0.4);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 100ms;
+      display: flex; flex-direction: column; align-items: center; gap: 1px;
+    }
+
+    .seg-btn:last-child { border-right: none; }
+    .seg-btn:hover:not(.active) { color: rgba(240,237,232,0.7); background: rgba(255,255,255,0.05); }
+    .seg-btn.active { background: rgba(37,99,235,0.2); color: #93c5fd; border-color: rgba(37,99,235,0.2); }
+
+    .seg-hint { font-size: 9px; font-weight: 400; color: inherit; opacity: 0.7; }
+
+    select {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px;
+      color: #f0ede8;
+      font-family: inherit;
+      font-size: 12px;
+      padding: 6px 10px;
+      appearance: none;
+      cursor: pointer;
+      outline: none;
+    }
+
+    select:focus { border-color: rgba(37,99,235,0.5); }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .toggle-label { font-size: 12px; font-weight: 500; color: rgba(240,237,232,0.7); }
+
+    .toggle-track {
+      width: 28px; height: 16px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 999px;
+      position: relative;
+      transition: background 200ms;
+      flex-shrink: 0;
+    }
+
+    .toggle-track.on { background: #2563eb; }
+
+    .toggle-knob {
+      position: absolute;
+      width: 11px; height: 11px;
+      background: #fff;
+      border-radius: 50%;
+      top: 2.5px; left: 2.5px;
+      transition: transform 200ms;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+
+    .toggle-track.on .toggle-knob { transform: translateX(12px); }
+
+    /* Footer */
+    .footer {
+      padding: 10px 16px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer p {
+      font-size: 11px;
+      color: rgba(240,237,232,0.25);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    .open-link {
+      font-size: 11px;
+      color: rgba(240,237,232,0.35);
+      text-decoration: none;
+      transition: color 120ms;
+    }
+
+    .open-link:hover { color: #60a5fa; }
+
+    .saved-badge {
+      display: none;
+      font-size: 10px;
+      color: #4ade80;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      letter-spacing: 0.04em;
+    }
+
+    .saved-badge.show { display: inline; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+        <path d="M2 2.5L10 6L2 9.5V2.5Z" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>Listenify</h1>
+      <p>PDF → Podcast</p>
+    </div>
+  </div>
+
+  <div class="settings">
+
+    <div class="field">
+      <label>Episode length</label>
+      <div class="segment" id="length-seg">
+        <button class="seg-btn" data-value="brief">Brief<span class="seg-hint">~5m</span></button>
+        <button class="seg-btn active" data-value="standard">Standard<span class="seg-hint">~15m</span></button>
+        <button class="seg-btn" data-value="full">Full<span class="seg-hint">Complete</span></button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Depth</label>
+      <div class="segment" id="difficulty-seg">
+        <button class="seg-btn" data-value="beginner">Intro<span class="seg-hint">Plain</span></button>
+        <button class="seg-btn active" data-value="intermediate">Standard<span class="seg-hint">Balanced</span></button>
+        <button class="seg-btn" data-value="advanced">Expert<span class="seg-hint">Deep</span></button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Language</label>
+      <select id="language-select">
+        <option value="english">English</option>
+        <option value="hindi">Hindi</option>
+        <option value="tamil">Tamil</option>
+        <option value="telugu">Telugu</option>
+        <option value="spanish">Spanish</option>
+        <option value="french">French</option>
+        <option value="german">German</option>
+        <option value="arabic">Arabic</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Debate mode</label>
+      <div class="toggle-row" id="debate-toggle">
+        <span class="toggle-label" id="debate-label">Collaborative tone</span>
+        <div class="toggle-track" id="debate-track">
+          <div class="toggle-knob"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p>v1.0.0 <span class="saved-badge" id="saved-badge">· saved</span></p>
+    <a href="https://listenify-frontend.vercel.app" target="_blank" class="open-link">
+      Open app →
+    </a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
